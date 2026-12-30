@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#120d17">
+  <title>Para Majo · Feliz Año Nuevo 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #120d17; --ink: #fdf8f6; --muted: #c9b9c7;
+      --rose: #f4a298; --amber: #fcd3a1; --lilac: #d8b4fe;
+      --line: rgba(252,211,161,.19);
+      --serif: "Cormorant Garamond", Georgia, serif;
+      --sans: "Plus Jakarta Sans", system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+    body {
+      margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans);
+      line-height: 1.7; overflow-x: hidden; touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body::before {
+      content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+      background: radial-gradient(ellipse at 12% 12%, #46272e80, transparent 42%),
+        radial-gradient(ellipse at 92% 49%, #39254a70, transparent 40%),
+        radial-gradient(ellipse at 35% 95%, #4c302b55, transparent 44%);
+    }
+    button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; }
+    button:focus-visible, a:focus-visible { outline: 2px solid var(--amber); outline-offset: 5px; }
+    button:disabled { cursor: default; }
+    h1,h2,h3,p { margin: 0; }
+    h1,h2,h3 { font-family: var(--serif); font-weight: 500; line-height: 1.08; }
+    h2 { font-size: clamp(2.35rem, 8vw, 4rem); }
+    .eyebrow { font-size: .68rem; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: var(--amber); }
+    #sky { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+    .cover, #letter { position: relative; z-index: 1; }
+    .sound-control {
+      position: fixed; z-index: 5; top: max(12px, env(safe-area-inset-top));
+      right: max(12px, env(safe-area-inset-right)); display: flex; align-items: center; gap: 8px;
+      min-height: 46px; padding: 9px 14px; border: 1px solid var(--line); border-radius: 99px;
+      background: #211724ed; color: var(--amber); font-size: .76rem; font-weight: 600;
+      box-shadow: 0 4px 20px #0003;
+    }
+    .sound-control svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+    .sound-control .muted-icon, .sound-control[aria-pressed="false"] .sound-icon { display: none; }
+    .sound-control[aria-pressed="false"] .muted-icon { display: block; }
+    .cover {
+      min-height: 100vh; min-height: 100dvh; display: grid; place-items: center;
+      position: relative; isolation: isolate; overflow: hidden; padding: 76px 22px 88px; text-align: center;
+    }
+    .orbit {
+      position: absolute; width: min(92vw, 530px); aspect-ratio: 1; top: 50%; left: 50%;
+      transform: translate(-50%,-54%); pointer-events: none; z-index: -1;
+      border: 1px solid #f4a29826; border-radius: 50%;
+      background: radial-gradient(circle, #f4a29812 0%, transparent 69%);
+    }
+    .orbit::before,.orbit::after {
+      content: ""; position: absolute; border: 1px solid #fcd3a11c; border-radius: 50%;
+    }
+    .orbit::before { inset: 7%; }
+    .orbit::after { inset: -8%; border-color: #d8b4fe13; }
+    .orbit-star { position: absolute; color: var(--amber); font-size: 1rem; top: 13%; right: 15%; }
+    .orbit-star.second { top: auto; right: auto; bottom: 17%; left: 12%; color: var(--rose); font-size: .75rem; }
+    .cover-content { width: 100%; max-width: 720px; }
+    .cover h1 { font-size: clamp(3.65rem, 14vw, 7.5rem); letter-spacing: -.055em; margin: 21px 0 12px; }
+    .cover h1 em { display: block; color: var(--rose); font-weight: 400; }
+    .route {
+      display: inline-flex; align-items: center; gap: 12px; padding: 7px 16px; border: 1px solid var(--line);
+      border-radius: 99px; background: #ffffff06; font-size: .78rem; color: var(--amber); letter-spacing: .06em;
+    }
+    .route span { opacity: .65; }
+    .cover-copy { color: var(--muted); font-size: .93rem; margin: 20px auto 26px; max-width: 310px; }
+    .primary {
+      border: 1px solid #fcd3a180; border-radius: 100px; min-height: 52px; padding: 12px 24px;
+      background: linear-gradient(120deg, #fcd3a1, #f4a298); color: #281821; font-weight: 700;
+      box-shadow: 0 5px 32px #f4a29824; transition: transform .2s, box-shadow .2s;
+    }
+    .primary:active { transform: scale(.97); }
+    .cover-foot { position: absolute; bottom: max(22px, env(safe-area-inset-bottom)); left: 0; width: 100%; color: var(--muted); font-size: .65rem; letter-spacing: .2em; }
+    .cover-foot::before { content: ""; display: block; margin: 0 auto 8px; height: 25px; width: 1px; background: linear-gradient(transparent, var(--rose)); }
+    #letter { max-width: 850px; padding: 0 20px 70px; margin: auto; }
+    #letter.entered { animation: arrive .85s ease both; }
+    @keyframes arrive { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: none; } }
+    section { margin: 0 0 clamp(68px, 13vw, 125px); }
+    .section-head { text-align: center; margin-bottom: 26px; }
+    .section-head h2 { margin: 8px 0 12px; }
+    .sub { color: var(--muted); font-size: .94rem; max-width: 520px; margin: auto; }
+    .glass {
+      border: 1px solid var(--line); border-radius: 25px;
+      background: linear-gradient(135deg, #ffffff0c, #ffffff03);
+      box-shadow: 0 16px 50px #00000019;
+    }
+    .mirror {
+      position: relative; overflow: hidden; padding: 36px 22px; text-align: center;
+      background: radial-gradient(ellipse at 50% 10%, #f4a29821, transparent 70%), #211724;
+      touch-action: pan-y;
+    }
+    .mirror::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(125deg, transparent 25%, #fcd3a10c 48%, transparent 65%);
+      opacity: 1; transition: opacity .8s;
+    }
+    .mirror.clear::after { opacity: 0; }
+    .mirror-symbol { color: var(--amber); font-size: 1.5rem; }
+    .mirror-message {
+      filter: blur(9px); opacity: .46; user-select: none; transition: filter 1s ease, opacity 1s ease;
+      font: 500 clamp(1.65rem, 5.5vw, 2.6rem)/1.17 var(--serif); margin: 14px auto 20px; max-width: 570px;
+      color: var(--ink);
+    }
+    .clear .mirror-message { filter: none; opacity: 1; user-select: text; }
+    .soft {
+      min-height: 46px; padding: 10px 17px; border: 1px solid var(--line); border-radius: 99px;
+      background: #ffffff09; color: var(--amber); font-size: .85rem; font-weight: 600;
+    }
+    .prose { max-width: 610px; margin: auto; text-align: center; }
+    .prose p { margin: 0 0 24px; color: #e5dbe2; font-size: clamp(1rem, 3.7vw, 1.14rem); line-height: 1.9; }
+    .prose .salute { font: italic 500 2rem/1.2 var(--serif); color: var(--rose); }
+    .divider { display: flex; align-items: center; justify-content: center; gap: 13px; color: var(--amber); margin: 28px 0; }
+    .divider::before,.divider::after { content: ""; height: 1px; width: 44px; background: var(--line); }
+    .capsules { display: grid; gap: 12px; }
+    .capsule { overflow: hidden; border-radius: 23px; }
+    .capsule button {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      width: 100%; min-height: 60px; padding: 13px 19px; border: 0; background: transparent; text-align: left;
+    }
+    .capsule-name { font: 500 1.55rem/1.1 var(--serif); }
+    .plus { color: var(--amber); font-size: 1.25rem; transition: transform .25s; }
+    [aria-expanded="true"] .plus { transform: rotate(45deg); }
+    .capsule p { padding: 0 19px 19px; font-size: .94rem; color: var(--muted); }
+    [hidden] { display: none !important; }
+    .mailbox { padding: 23px 16px; }
+    .choices { display: grid; gap: 9px; }
+    .choice {
+      border: 1px solid var(--line); background: #ffffff05; border-radius: 15px; min-height: 49px;
+      padding: 10px 13px; font-size: .88rem; text-align: center;
+    }
+    .choice[aria-pressed="true"] { border-color: var(--rose); background: #f4a29814; color: var(--amber); }
+    .note { margin-top: 17px; border-top: 1px solid var(--line); padding: 18px 4px 0; }
+    .note p { color: var(--muted); margin-bottom: 12px; font-size: .94rem; }
+    #copy-status { display: block; min-height: 1.5em; margin-top: 7px; font-size: .75rem; color: var(--amber); }
+    .closing { text-align: center; margin-bottom: 25px; }
+    .closing h2 { margin: 8px 0 19px; }
+    #wish { margin: 20px auto 0; max-width: 470px; color: var(--amber); font: italic 500 1.8rem/1.3 var(--serif); }
+    footer { text-align: center; color: var(--muted); font-size: .72rem; letter-spacing: .1em; margin-top: 45px; }
+    .observe-reveals .reveal { opacity: 0; transform: translateY(16px); transition: opacity .7s ease, transform .7s ease; }
+    .observe-reveals .reveal.visible { opacity: 1; transform: none; }
+    @media (min-width: 650px) {
+      #letter { padding: 10px 38px 85px; }
+      .mirror { padding: 50px 42px; }
+      .capsules { grid-template-columns: 1fr 1fr; align-items: start; }
+      .choices { grid-template-columns: repeat(3, 1fr); }
+      .mailbox { padding: 28px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *,*::before,*::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+      .observe-reveals .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <button class="sound-control" id="sound-toggle" type="button" aria-pressed="true" aria-label="Activar o apagar la música">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M3 9h4l5-4v14l-5-4H3z"></path>
+      <g class="sound-icon"><path d="M15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"></path></g>
+      <g class="muted-icon"><path d="m16 9 5 6m0-6-5 6"></path></g>
+    </svg>
+    <span id="sound-label">Música lista</span>
+  </button>
+  <audio id="melody" preload="none" loop src="musica/LA%20LA%20LAND%20-%20Mia%20and%20Seb%27s%20Theme_Epilogue%20__%20Jacob%27s%20Piano%20%5BuLF1lW3Ffrg%5D.mp3"></audio>
+  <header class="cover" id="cover">
+    <div class="orbit" aria-hidden="true"><span class="orbit-star">✦</span><span class="orbit-star second">✧</span></div>
+    <div class="cover-content">
+      <p class="eyebrow">Lo que el año deja y lo que empieza</p>
+      <h1>Para Majo <em>Feliz Año Nuevo</em></h1>
+      <div class="route" aria-label="Perú hacia México">Perú <span aria-hidden="true">→</span> México</div>
+      <p class="cover-copy">Una carta para recibir el 2027 con calma y un poquito de luz.</p>
+      <button class="primary" id="enter" type="button">Entrar a tu carta <span aria-hidden="true">→</span></button>
+    </div>
+    <div class="cover-foot" aria-hidden="true">2027</div>
+  </header>
+  <main id="letter">
+    <section aria-labelledby="mirror-title">
+      <div class="section-head">
+        <p class="eyebrow">Una pausa para ti</p>
+        <h2 id="mirror-title">El Espejo de Papel</h2>
+        <p class="sub">A veces uno se mira con demasiada exigencia. Toca o desliza para limpiar el cristal.</p>
+      </div>
+      <div class="mirror glass" id="mirror">
+        <div class="mirror-symbol" aria-hidden="true">✧</div>
+        <p class="mirror-message" id="mirror-message">Ojalá pudieras verte por un segundo como te vemos los demás. Eres hermosa, auténtica y valiosa. Tus inseguridades no definen quién eres.</p>
+        <button class="soft" id="clear" type="button" aria-expanded="false" aria-controls="mirror-message">Limpiar el cristal</button>
+      </div>
+    </section>
+    <section aria-labelledby="letter-title">
+      <div class="section-head"><p class="eyebrow">De corazón</p><h2 id="letter-title">Mi carta para ti</h2></div>
+      <div class="prose">
+        <p class="salute reveal">Querida Majo,</p>
+        <p class="reveal">Feliz Año Nuevo. Deseo que este 2027 abra un capítulo lleno de cosas buenas para ti, de días tranquilos y de motivos sinceros para sonreír.</p>
+        <p class="reveal">Gracias por haber coincidido conmigo. Me alegra mucho haberte conocido y me encanta hablar contigo. Nuestras pláticas tienen algo que hace que hasta un día común se sienta especial.</p>
+        <div class="divider" aria-hidden="true">✦</div>
+        <p class="reveal">Eres una chica tan hermosa. Ojalá pudieras mirarte un instante con la misma claridad con la que otros vemos tu belleza. No tienes que cargar sola con las dudas sobre cómo eres. Mereces tratarte con la misma ternura que ofreces a los demás.</p>
+        <p class="reveal">Deseo de corazón que la vida te traiga paz. Y que encuentres al amor de tu vida, alguien que te valore, te cuide y te quiera con la atención y el respeto que mereces.</p>
+        <p class="reveal">Y quiero que sepas algo más. Siempre estaré aquí para escucharte, para lo que necesites. Nunca dudes en confiar en mí. Puedes contar conmigo, incluso cuando no sepas muy bien cómo empezar a hablar.</p>
+        <p class="salute reveal">Con cariño, desde Perú.</p>
+      </div>
+    </section>
+    <section aria-labelledby="caps-title">
+      <div class="section-head"><p class="eyebrow">Para guardar cerca</p><h2 id="caps-title">Cosas que ojalá te creas en 2027</h2><p class="sub">Abre cada cápsula a tu ritmo.</p></div>
+      <div class="capsules">
+        <div class="capsule glass"><button type="button" aria-expanded="false" aria-controls="cap1"><span class="capsule-name">Tu belleza</span><span class="plus" aria-hidden="true">+</span></button><p id="cap1" hidden>Tu belleza es tuya. No necesitas compararte con nadie para reconocerla.</p></div>
+        <div class="capsule glass"><button type="button" aria-expanded="false" aria-controls="cap2"><span class="capsule-name">Tu forma de ser</span><span class="plus" aria-hidden="true">+</span></button><p id="cap2" hidden>Tu manera de ser tiene valor. No tienes que cambiar tu esencia para merecer cariño.</p></div>
+        <div class="capsule glass"><button type="button" aria-expanded="false" aria-controls="cap3"><span class="capsule-name">Tu confianza</span><span class="plus" aria-hidden="true">+</span></button><p id="cap3" hidden>Es válido tener dudas. Date tiempo y háblate con paciencia mientras aprendes a confiar en ti.</p></div>
+        <div class="capsule glass"><button type="button" aria-expanded="false" aria-controls="cap4"><span class="capsule-name">Tu futuro</span><span class="plus" aria-hidden="true">+</span></button><p id="cap4" hidden>Tu camino puede avanzar a tu ritmo. Ojalá te encuentre rodeada de paz y de personas que te cuiden.</p></div>
+      </div>
+    </section>
+    <section aria-labelledby="mail-title">
+      <div class="section-head"><p class="eyebrow">El Buzón de Escucha</p><h2 id="mail-title">Cuando necesites hablar</h2><p class="sub">Elige cómo te sientes y encontrarás una nota para ti. Nada se envía desde aquí.</p></div>
+      <div class="mailbox glass">
+        <div class="choices">
+          <button class="choice" type="button" data-note="0" aria-pressed="false">Tuve un día pesado</button>
+          <button class="choice" type="button" data-note="1" aria-pressed="false">Solo quiero distraerme</button>
+          <button class="choice" type="button" data-note="2" aria-pressed="false">Necesito que me escuchen</button>
+        </div>
+        <div class="note" id="note" hidden>
+          <p id="note-text" aria-live="polite"></p>
+          <button class="soft" id="copy" type="button">Copiar frase para el chat</button>
+          <span id="copy-status" role="status"></span>
+        </div>
+      </div>
+    </section>
+    <section class="closing" aria-labelledby="close-title">
+      <p class="eyebrow">Un último deseo</p><h2 id="close-title">Por tu 2027</h2>
+      <button class="primary" id="celebrate" type="button">Recibir mi deseo de Año Nuevo</button>
+      <p id="wish" hidden aria-live="polite">Que este año te encuentre en paz, querida y cerca de todo lo que te hace bien.</p>
+      <footer>Perú · México &nbsp; ✧ &nbsp; 2027</footer>
+    </section>
+  </main>
+  <script>
+    (() => {
+      "use strict";
+      const byId = id => document.getElementById(id);
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+      const canvas = byId("sky");
+      const ctx = canvas.getContext("2d");
+      const melody = byId("melody");
+      const soundButton = byId("sound-toggle");
+      let soundEnabled = true;
+      melody.volume = 0.45;
+      function updateSound() {
+        soundButton.setAttribute("aria-pressed", String(soundEnabled));
+        byId("sound-label").textContent = !soundEnabled ? "Música apagada" : melody.paused ? "Música lista" : "Música encendida";
+      }
+      function playMelody() {
+        if (!soundEnabled) return;
+        const attempt = melody.play();
+        if (attempt) attempt.catch(() => {
+          if (!soundEnabled) return;
+          soundEnabled = false;
+          updateSound();
+          byId("sound-label").textContent = "Reintentar música";
+        });
+      }
+      soundButton.addEventListener("click", () => {
+        soundEnabled = !soundEnabled;
+        if (soundEnabled) playMelody();
+        else melody.pause();
+        updateSound();
+      });
+      melody.addEventListener("playing", updateSound);
+      melody.addEventListener("pause", updateSound);
+      let width = 0, height = 0, active = false, frame = 0, last = 0;
+      let dust = [], sparks = [], confetti = [];
+      const colors = ["#fcd3a1", "#f4a298", "#d8b4fe"];
+      const random = (a,b) => a + Math.random() * (b-a);
+      function resize() {
+        width = window.innerWidth; height = window.innerHeight;
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        canvas.width = Math.round(width*dpr); canvas.height = Math.round(height*dpr);
+        if (ctx) ctx.setTransform(dpr,0,0,dpr,0,0);
+        dust = Array.from({length: Math.min(85, Math.round(width*height/6500))}, () => ({
+          x: random(0,width), y: random(0,height), r: random(1,2.3), speed: random(6,16), phase: random(0,6.28)
+        }));
+        confetti = Array.from({length: Math.min(30, Math.round(width*height/18000))}, () => ({
+          x: random(0,width), y: random(0,height), r: random(2,4), speed: random(12,27),
+          phase: random(0,6.28), color: colors[Math.floor(random(0,3))]
+        }));
+      }
+      function star(x,y,r) {
+        ctx.beginPath();
+        ctx.moveTo(x,y-r*2);
+        ctx.quadraticCurveTo(x+r*.25,y-r*.25,x+r*1.4,y);
+        ctx.quadraticCurveTo(x+r*.25,y+r*.25,x,y+r*2);
+        ctx.quadraticCurveTo(x-r*.25,y+r*.25,x-r*1.4,y);
+        ctx.quadraticCurveTo(x-r*.25,y-r*.25,x,y-r*2);
+        ctx.fill();
+      }
+      function draw(time) {
+        frame = 0;
+        if (!ctx || document.hidden) { last = 0; return; }
+        const dt = last ? Math.min((time-last)/1000,.04) : 0;
+        last = time;
+        ctx.clearRect(0,0,width,height);
+        if (active && !reduce.matches) {
+          ctx.fillStyle = colors[0];
+          for (const p of dust) {
+            p.y -= p.speed*dt; p.x += Math.sin(time*.0006+p.phase)*dt*3;
+            if (p.y < -3) { p.y = height+3; p.x = random(0,width); }
+            ctx.globalAlpha = .3 + .32*(1+Math.sin(time*.001+p.phase))/2;
+            if (p.r > 1.7) star(p.x,p.y,p.r);
+            else { ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2); ctx.fill(); }
+          }
+          for (const p of confetti) {
+            p.y += p.speed*dt; p.x += Math.sin(time*.0014+p.phase)*dt*12;
+            if (p.y > height+6) { p.y = -6; p.x = random(0,width); }
+            ctx.save();
+            ctx.translate(p.x,p.y); ctx.rotate(time*.0006+p.phase);
+            ctx.globalAlpha = .34; ctx.fillStyle = p.color;
+            ctx.fillRect(-p.r/2,-p.r,p.r,p.r*2);
+            ctx.restore();
+          }
+        }
+        for (const s of sparks) {
+          if (s.delay > 0) { s.delay -= dt; continue; }
+          s.life -= dt; s.x += s.vx*dt; s.y += s.vy*dt; s.vy += 24*dt;
+          if (s.life <= 0) continue;
+          ctx.globalAlpha = Math.max(0,s.life/s.max); ctx.fillStyle = s.color;
+          ctx.beginPath(); ctx.arc(s.x,s.y,s.r,0,Math.PI*2); ctx.fill();
+        }
+        sparks = sparks.filter(s => s.life > 0);
+        ctx.globalAlpha = 1;
+        if ((active && !reduce.matches) || sparks.length) frame = requestAnimationFrame(draw);
+        else last = 0;
+      }
+      function start() { if (ctx && !frame && !document.hidden) frame = requestAnimationFrame(draw); }
+      resize();
+      window.addEventListener("resize", () => { resize(); if (active) start(); }, {passive:true});
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) { cancelAnimationFrame(frame); frame = 0; last = 0; }
+        else if (active || sparks.length) start();
+      });
+      reduce.addEventListener("change", () => { sparks = []; start(); });
+      byId("enter").addEventListener("click", () => {
+        playMelody();
+        active = true; start();
+        byId("letter").classList.add("entered");
+        byId("letter").scrollIntoView({behavior: reduce.matches ? "instant" : "smooth"});
+      });
+      const mirror = byId("mirror");
+      function clearMirror() {
+        mirror.classList.add("clear");
+        byId("clear").setAttribute("aria-expanded","true");
+        byId("clear").textContent = "Cristal limpio ✧";
+      }
+      byId("clear").addEventListener("click", clearMirror);
+      let pointerStart = null;
+      mirror.addEventListener("pointerdown", e => { pointerStart = {x:e.clientX,y:e.clientY}; });
+      mirror.addEventListener("pointermove", e => {
+        if (pointerStart && Math.abs(e.clientX-pointerStart.x) > 24) clearMirror();
+      });
+      mirror.addEventListener("pointerup", () => { pointerStart = null; clearMirror(); });
+      mirror.addEventListener("pointercancel", () => { pointerStart = null; });
+      document.querySelectorAll(".capsule button").forEach(button => {
+        button.addEventListener("click", () => {
+          const open = button.getAttribute("aria-expanded") === "true";
+          button.setAttribute("aria-expanded", String(!open));
+          byId(button.getAttribute("aria-controls")).hidden = open;
+        });
+      });
+      const notes = [
+        {text:"Si hoy fue un día pesado, puedes contarme lo que pasó. Escríbeme con total confianza, a la hora que sea. Estoy aquí para escucharte.", phrase:"Hoy tuve un día pesado. ¿Podemos hablar un ratito?"},
+        {text:"Si solo necesitas desconectar, también podemos hablar de cualquier cosa. Escríbeme con confianza, sin importar la hora.", phrase:"¿Me haces compañía un ratito? Quiero distraerme."},
+        {text:"No tienes que ordenar tus ideas antes de escribirme. Puedes confiar en mí y contarme lo que necesites, a cualquier hora.", phrase:"Necesito que me escuchen. ¿Tienes un momento para hablar?"}
+      ];
+      let selected = -1;
+      document.querySelectorAll(".choice").forEach(button => {
+        button.addEventListener("click", () => {
+          selected = Number(button.dataset.note);
+          document.querySelectorAll(".choice").forEach(b => b.setAttribute("aria-pressed", String(b === button)));
+          byId("note-text").textContent = notes[selected].text;
+          byId("note").hidden = false; byId("copy-status").textContent = "";
+        });
+      });
+      byId("copy").addEventListener("click", async () => {
+        if (selected < 0) return;
+        const phrase = notes[selected].phrase;
+        try {
+          if (!navigator.clipboard || !window.isSecureContext) throw new Error("Clipboard unavailable");
+          await navigator.clipboard.writeText(phrase);
+          byId("copy-status").textContent = "Frase copiada. Puedes pegarla en tu chat.";
+        } catch {
+          const field = document.createElement("textarea");
+          field.value = phrase; field.style.position = "fixed"; field.style.opacity = "0";
+          document.body.appendChild(field); field.select();
+          let copied = false;
+          try { copied = document.execCommand("copy"); } catch {}
+          field.remove();
+          if (copied) byId("copy-status").textContent = "Frase copiada. Puedes pegarla en tu chat.";
+          else {
+            const fallback = document.createElement("input");
+            fallback.value = phrase; fallback.readOnly = true;
+            fallback.setAttribute("aria-label","Frase para copiar manualmente");
+            fallback.style.cssText = "width:100%;margin-top:10px;padding:10px;background:#211724;color:#fdf8f6;border:1px solid #fcd3a1;border-radius:8px";
+            byId("copy-status").replaceChildren(fallback);
+            fallback.focus(); fallback.select();
+          }
+        }
+      });
+      byId("celebrate").addEventListener("click", () => {
+        byId("wish").hidden = false;
+        if (reduce.matches || !ctx) return;
+        const positions = [[.10,.20],[.90,.22],[.28,.12],[.72,.15],[.06,.48],[.94,.46],[.18,.70],[.82,.68],[.50,.10]];
+        positions.forEach(([px,py], burst) => {
+          const x = width*px, y = height*py;
+          for (let i=0; i<54; i++) {
+            const angle = (i/54)*Math.PI*2 + random(-.04,.04);
+            const speed = random(38,105), life = random(.9,1.8);
+            sparks.push({x,y,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed,life,max:life,
+              delay:burst*.18,r:random(1.2,2.7),color:colors[i%2]});
+          }
+        });
+        sparks = sparks.slice(-650); start();
+      });
+      if ("IntersectionObserver" in window && !reduce.matches) {
+        const observer = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) { entry.target.classList.add("visible"); observer.unobserve(entry.target); }
+          });
+        }, {threshold:.12});
+        document.documentElement.classList.add("observe-reveals");
+        document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+      } else document.querySelectorAll(".reveal").forEach(el => el.classList.add("visible"));
+    })();
+  </script>
+</body>
+</html>
